@@ -93,7 +93,6 @@ This repo bootstraps the following machines:
 |------|-----|--------|---------|
 | Mac mini #0 | 192.0.2.61 | `install_remote.sh` / `configs/` copy | mm0 |
 | Mac mini #1 | 192.0.2.62 | `install_remote.sh` / `configs/` copy | mm1 |
-| Mac mini #2 | 192.0.2.63 | `install_remote.sh` / `configs/` copy | mm2 |
 | Mac mini #3 | 192.0.2.64 | `configs/` copy + cargo binaries | mm3 |
 
 Mac mini #3 specifics: 16 GB RAM, no Homebrew, all tools via cargo/direct download. Zellij session name set to `mm3` in `configs/zellij/config.kdl`.
