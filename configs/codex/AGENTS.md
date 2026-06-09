@@ -508,5 +508,5 @@ Before writing any `package.json`, `Cargo.toml`, `pyproject.toml`, or similar, s
   - Grafana/Prometheus monitoring
   - SSL/TLS certificates, NGINX configuration
   - ZFS/NFS storage, hardware sensors, UPS
-  - Mac mini #0 (192.0.2.61), Mac mini #1 (192.0.2.62), and Mac mini #3 (192.0.2.64)
+  - Mac mini #0 (192.0.2.61), Mac mini #1 (192.0.2.62), and Mac mini #3 (192.0.2.3 Tailscale)
 <!-- USER:CUSTOMIZATIONS:END -->
