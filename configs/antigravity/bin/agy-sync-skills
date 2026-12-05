@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Expose Codex and Claude Code skills to Antigravity (agy).
+
+Writes ~/.gemini/config/skills.json, the global skills manifest agy reads, so
+agy loads skills straight from the Codex and Claude directories (no copies):
+
+  * ~/.codex/skills                  every user skill (the .system set stays Codex-only)
+  * ~/.claude/skills                 only CLAUDE_PORTABLE: the rest are OMC skills
+                                     bound to Claude Code, or duplicates of Codex
+                                     skills and ~/.agents/skills (agy reads that itself)
+  * Claude plugin skills             the skills/ dir of each CLAUDE_PLUGINS entry,
+                                     from Claude's installed_plugins.json
+
+Paths are absolute: agy 1.5.25 skips `~/` entries in the global manifest.
+Plugin install paths carry a version, so rerun this after a Claude plugin update.
+Usage: agy-sync-skills [--dry-run]
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+MANIFEST = HOME / ".gemini" / "config" / "skills.json"
+
+# Claude-only user skills that work outside Claude Code.
+CLAUDE_PORTABLE = ["queue-submit", "rpf", "verify"]
+# Claude plugins whose skills are tool-agnostic. Left out: skill-creator (runs
+# `claude -p` evals; agy has its own), and the commands/hooks-only plugins.
+CLAUDE_PLUGINS = ["superpowers", "frontend-design", "humanize-korean"]
+
+
+def tilde(p: Path) -> str:
+    """Shorten a path for display only; the manifest needs absolute paths."""
+    s = str(p)
+    h = str(HOME)
+    return "~" + s[len(h):] if s == h or s.startswith(h + "/") else s
+
+
+def has_skill(d: Path) -> bool:
+    return (d / "SKILL.md").is_file()
+
+
+def main() -> int:
+    dry = "--dry-run" in sys.argv[1:]
+    entries = []
+
+    codex = HOME / ".codex" / "skills"
+    if codex.is_dir():
+        entries.append({"path": str(codex), "exclude": [".system"]})
+
+    claude = HOME / ".claude" / "skills"
+    portable = [n for n in CLAUDE_PORTABLE if has_skill(claude / n)]
+    if portable:
+        entries.append({"path": str(claude), "include_only": portable})
+
+    installed = HOME / ".claude" / "plugins" / "installed_plugins.json"
+    if installed.is_file():
+        plugins = json.loads(installed.read_text()).get("plugins", {})
+        for key, installs in sorted(plugins.items()):
+            if key.split("@", 1)[0] not in CLAUDE_PLUGINS:
+                continue
+            user = [i for i in installs if i.get("scope", "user") == "user"] or installs
+            skills = Path(user[-1]["installPath"]) / "skills"
+            if skills.is_dir() and any(has_skill(d) for d in skills.iterdir()):
+                entries.append({"path": str(skills)})
+
+    text = json.dumps({"entries": entries}, indent=2) + "\n"
+    if dry:
+        sys.stdout.write(text)
+        return 0
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    if MANIFEST.is_file() and MANIFEST.read_text() == text:
+        print(f"{tilde(MANIFEST)} unchanged ({len(entries)} entries)")
+        return 0
+    tmp = MANIFEST.with_suffix(".json.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, MANIFEST)
+    print(f"wrote {tilde(MANIFEST)} ({len(entries)} entries)")
+    for e in entries:
+        print("  " + tilde(Path(e["path"])) + (f"  [{', '.join(e['include_only'])}]" if "include_only" in e else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

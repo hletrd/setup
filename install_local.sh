@@ -1165,6 +1165,19 @@ if [ -d "$skills_src" ]; then
   printf "Claude Code, Codex, and opencode skills installed.\n"
 fi
 
+# Expose Codex and Claude Code skills to Antigravity (agy) through its global
+# manifest ~/.gemini/config/skills.json. Rerun agy-sync-skills after a Claude
+# plugin update: plugin skill paths carry a version.
+agy_sync_src="$script_dir/configs/antigravity/bin/agy-sync-skills"
+if [ -f "$agy_sync_src" ]; then
+  mkdir -p "$HOME/.local/bin"
+  cp "$agy_sync_src" "$HOME/.local/bin/agy-sync-skills"
+  chmod +x "$HOME/.local/bin/agy-sync-skills"
+  if command -v python3 >/dev/null 2>&1 && { command -v agy >/dev/null 2>&1 || [ -x "$HOME/.local/bin/agy" ]; }; then
+    python3 "$HOME/.local/bin/agy-sync-skills" || printf "agy-sync-skills failed; run it by hand.\n"
+  fi
+fi
+
 # Install Claude Code agents
 agents_src="$script_dir/configs/claude/agents"
 if [ -d "$agents_src" ]; then
