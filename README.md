@@ -17,7 +17,7 @@ A comprehensive collection of scripts to bootstrap and configure new systems wit
 | Directory | Description |
 |-----------|-------------|
 | `autoinstall/` | Ubuntu autoinstall ISO creation tools |
-| `configs/` | Pre-configured settings and user config backups (claude, codex, git, gh, opencode, zellij, zsh) |
+| `configs/` | Pre-configured settings and user config backups (antigravity, claude, codex, git, gh, opencode, zellij, zsh) |
 | `mcp/servers/` | MCP server configuration files |
 
 ## Supported Platforms
