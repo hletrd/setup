@@ -47,6 +47,9 @@ Before writing `package.json`, `Cargo.toml`, `pyproject.toml`, or equivalent: ve
   - Always include a gitmoji in the subject (for example: `feat(core): ✨ add auth guard`)
 - Never add `Co-authored-by` trailers or any other co-author attribution when writing commit messages.
 
+## Korean writing
+- Technical and scientific terms follow what researchers and engineers in the field write in Korean papers and technical documents. Keep terms they write in English in English (Edge AI, not 엣지 AI; Speculative Decoding, LM head, MoE expert, MTP(Multi-Token Prediction)), and keep settled Korean terms (양자화, 추론, 미분, 행렬) and settled Hangul transliterations (데이터, 커널, 캐시, 엔트로피). Never coin a Korean translation, and never write in Hangul a term the field writes in Latin letters. Basic sciences (math, physics, chemistry) follow the society glossaries and textbooks; for ML and software terms, when unsure, use the English term. Details: the `korean-report-style` skill, section 3 기술 및 과학 용어.
+
 ## Context Directory Fallback
 
 - If a project does not have a project-level `AGENTS.md` or `CLAUDE.md`, check for a `.context/` directory at project root.
