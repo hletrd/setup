@@ -17,6 +17,9 @@
 ## Project context
 - If a project has no `AGENTS.md` or `CLAUDE.md`, read `.context/` (`README.md`, then `project/`, then `development/`) before working.
 
+## Korean writing
+- Technical and scientific terms follow what researchers and engineers in the field write in Korean papers and technical documents. Keep terms they write in English in English (Edge AI, not 엣지 AI; Speculative Decoding, LM head, MoE expert, MTP(Multi-Token Prediction)), and keep settled Korean terms (양자화, 추론, 미분, 행렬) and settled Hangul transliterations (데이터, 커널, 캐시, 엔트로피). Never coin a Korean translation, and never write in Hangul a term the field writes in Latin letters. Basic sciences (math, physics, chemistry) follow the society glossaries and textbooks; for ML and software terms, when unsure, use the English term. Details: the `korean-report-style` skill, section 3 기술 및 과학 용어.
+
 ## Infrastructure
 - Infrastructure work (NAS, Proxmox, VMs, network, Docker, TLS, monitoring, Macs) follows the `nas-ops` repo (`AGENTS.md`/`CLAUDE.md` and `docs/knowledge-graph/`).
 - SSH: `mac0` (172.30.61.1), `mac1` (172.30.62.1), `mac3` (Tailscale 100.115.57.92), `m5` (Tailscale 100.119.186.85). User `hletrd`, key `~/.ssh/hletrd-mac.pem`.
