@@ -224,5 +224,10 @@
   "defaultMode": "bypassPermissions",
   "disabledMcpServers": [
     "claude_ai_Google_Drive"
-  ]
+  ],
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
 }
