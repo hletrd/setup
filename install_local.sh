@@ -1024,6 +1024,7 @@ fi
 printf "Installing global AI assistant rules and user config backups...\n"
 claude_rules_src="$script_dir/configs/claude/CLAUDE.md"
 codex_rules_src="$script_dir/configs/codex/AGENTS.md"
+gemini_rules_src="$script_dir/configs/gemini/GEMINI.md"
 opencode_rules_src="$script_dir/configs/opencode/AGENTS.md"
 claude_settings_src="$script_dir/configs/claude/settings.json"
 claude_settings_local_src="$script_dir/configs/claude/settings.local.json"
@@ -1232,6 +1233,13 @@ if [ -f "$codex_rules_src" ]; then
   cp "$codex_rules_src" "$HOME/.codex/AGENTS.md"
 else
   printf "Warning: Codex rules file not found: %s\n" "$codex_rules_src"
+fi
+
+if [ -f "$gemini_rules_src" ]; then
+  mkdir -p "$HOME/.gemini"
+  cp "$gemini_rules_src" "$HOME/.gemini/GEMINI.md"
+else
+  printf "Warning: Gemini rules file not found: %s\n" "$gemini_rules_src"
 fi
 
 if [ -f "$opencode_rules_src" ]; then

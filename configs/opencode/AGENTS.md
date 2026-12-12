@@ -1,59 +1,31 @@
 # Global Rules
 
-## Destructive Action Safety (CRITICAL)
+## Verify, don't recall
+- For anything that changes over time (versions, APIs, CLI flags, config options, deprecations), look it up first in the official docs or with a web search. Use a docs skill or MCP server if one is available.
+- Never answer "I don't know" or "not possible" without trying to look it up.
 
-- Before performing any destructive action, always stop and explicitly ask for user confirmation.
-- Destructive actions include but are not limited to:
-  - Filesystem: deleting files/directories (`rm`, `rmdir`), formatting/partitioning disks, overwriting files with unrelated content
-  - Services: removing/disabling interfaces, endpoints, or configs; stopping/killing running services/processes
-  - Database: dropping tables, truncating data, deleting records, destructive schema changes
-  - Git: force-push, `reset --hard`, rebasing published branches, deleting branches, discarding uncommitted changes
-  - DNS and networking: modifying DNS records, IP/routing, firewall rules, or security groups
-  - Authentication and access: revoking/rotating keys or certs, changing SSH keys, changing permissions/access controls, disabling auth
-  - Docker and containers: removing containers/volumes/images/networks, `docker system prune`, destroying persistent volumes
-  - Deployment and production: deploying/modifying production, changing CI/CD, publishing packages
-  - Secrets and credentials: using plaintext secrets from chat without rotation warning, writing secrets to unencrypted files/logs
-  - External communications: sending email/Slack/notifications to third parties, creating/commenting public issues/PRs
-  - System: removing packages/dependencies/system components, modifying boot/system configs, changing cron/scheduled jobs
-  - Audit and logs: truncating/deleting logs, audit trails, monitoring data
-  - Encryption: changing/deleting encryption keys/certificates/secure storage
-- This rule applies even when the broader task is requested; always confirm before the specific destructive step.
-- Never assume destructive intent. When in doubt, ask.
+## Latest versions
+- Check registries for the latest stable version before adding a dependency, and never pin old versions without a reason.
+- Baselines (checked 2026-09-24): Node.js latest LTS (24 now, 26 from 2026-10-28), Next.js 16, React 19, TypeScript 7.0 (`target`/`module` = `ESNext`), Rust latest stable (1.98) with edition 2024, Python ≥ 3.14 managed with `uv` (3.15 is due 2026-10-01).
 
-## Always Use Latest Versions (CRITICAL)
+## Git
+- Commit messages: `<type>(<scope>): <gitmoji> <description>` (Conventional Commits), imperative mood, header under 72 characters.
+  Example: `fix(api): 🐛 handle null response`.
+- Always sign commits (`git commit -S`). Never add `Co-Authored-By` or any AI attribution.
+- One commit per change. Commit and push right after each change, with `git pull --rebase` before `git push`.
 
-Before starting any project or adding dependencies, always search for and use the latest stable versions of languages, frameworks, libraries, and tools.
-
-- Node.js: latest LTS (currently Node.js 24 LTS, e.g. v24.13.x)
-- Next.js: latest stable major (currently Next.js 16)
-- React: latest stable (currently React 19)
-- TypeScript: latest stable; use `"target": "ESNext"` and `"module": "ESNext"`
-- Rust: latest stable toolchain, Rust 2024 edition (`edition = "2024"`)
-- Python: latest stable (currently >= 3.14), use `uv` for environment management
-- JavaScript/TypeScript: target ESNext
-- All other dependencies: check registries/docs and use latest stable unless explicit justification exists
-
-Before writing `package.json`, `Cargo.toml`, `pyproject.toml`, or equivalent: verify latest stable versions from official registries/docs.
-
-## Git Commit Rules
-
-- Always GPG-sign commits with `-S`.
-- Always commit and push in a fine-grained way for every iteration and every enhancement/fix; keep one feature/fix/enhancement per commit.
-- Do not batch unrelated work into the same commit.
-- Use Conventional Commits format: `<type>(<scope>): <gitmoji> <description>`.
-  - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
-  - Scope optional but encouraged
-  - Use imperative mood and keep header under 72 characters
-  - Always include a gitmoji in the subject (for example: `feat(core): ✨ add auth guard`)
-- Never add `Co-authored-by` trailers or any other co-author attribution when writing commit messages.
+## Project context
+- If a project has no `AGENTS.md` or `CLAUDE.md`, read `.context/` (`README.md`, then `project/`, then `development/`) before working.
 
 ## Korean writing
 - Technical and scientific terms follow what researchers, engineers and professors in the field actually write in Korean papers, lectures, textbooks and technical documents. Keep terms they write in English in English (Edge AI, not 엣지 AI; Speculative Decoding, LM head, MoE expert, MTP(Multi-Token Prediction), Hamiltonian), and keep settled Korean terms (양자화, 추론, 미분, 행렬, 고유값) and settled Hangul transliterations (데이터, 커널, 캐시, 엔트로피). Never coin a Korean translation, and never write in Hangul a term the field writes in Latin letters. Society glossaries (대한수학회, 한국물리학회), the standard dictionary and purified-term lists are not authorities: they are full of over-translated coinages nobody in academia uses, so write the original instead of a term found only there. Where a Korean rendering or Hangul transliteration and the English original are both in use, write the English (Use case, not 사용 사례 or 유스케이스; baseline, not 기준선 or 베이스라인; domain shift, not 도메인 이동) without asking which one to use; this covers IT, product and planning terms too. When writing new text and unsure, use the English term; when editing, keep the source wording only if the term may be settled Korean. Official names of programmes, agencies, laws, standards and products keep their official wording. Details: the `korean-report-style` skill, section 3 기술 및 과학 용어.
 
-## Context Directory Fallback
+## Files and scratch space
+- Never create files or directories in `~`, at the top level or inside dot-directories: no clones, worktrees, benchmarks, build targets, logs, downloads, backups or one-off scripts. That includes `~/tmp`, `~/scratch` and `~/work`: "tmp" always means the system `/tmp` (`/private/tmp` on macOS), never a folder in `~`. Tools may keep only the state they write by default (`~/.cache`, `~/.cargo/registry`, `~/.claude`, `~/.codex`).
+- Scratch work (notes, one-off scripts, intermediate results, throwaway clones) goes in its own per-task or per-team subfolder, never in `~` or a repo root: `~/flash-shared/scratchpad/<task>/` on mac0 and mac1, which replaces the session scratchpad there; the session scratchpad or `/tmp/<task>/` on other hosts.
+- Build outputs, virtual environments and `node_modules` go in `/tmp/<task>/` (cleared at reboot), never in `~` and never on the NFS share. Heavy datasets and model weights stay on the H200 or the NAS.
+- Keep results worth keeping in the project repo or a project folder on the share. Delete your scratch directory when the task is done.
 
-- If a project does not have a project-level `AGENTS.md` or `CLAUDE.md`, check for a `.context/` directory at project root.
-- If `.context/` exists, read markdown files in this order:
-  1. `.context/README.md`
-  2. `.context/project/`
-  3. `.context/development/`
+## Infrastructure
+- Infrastructure work (NAS, Proxmox, VMs, network, Docker, TLS, monitoring, Macs) follows the `nas-ops` repo (`AGENTS.md`/`CLAUDE.md` and `docs/knowledge-graph/`).
+- SSH: `mac0` (172.30.61.1), `mac1` (172.30.62.1), `mac3` (Tailscale 100.115.57.92), `m5` (Tailscale 100.119.186.85). User `hletrd`, key `~/.ssh/hletrd-mac.pem`.
