@@ -1,6 +1,5 @@
 # Codex global rules
 
-* Always require explicit approval from user for destructive actions.
 * If the project has no `AGENTS.md` or `CLAUDE.md` in the project root, read all documents in `./.context/` directory (starting with `./.context/README.md` if it exists) to understand project context, conventions, and plans before starting work.
 
 ## Always Use Latest Versions (CRITICAL)
