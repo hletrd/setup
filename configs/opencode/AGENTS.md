@@ -12,7 +12,7 @@
 - Commit messages: `<type>(<scope>): <gitmoji> <description>` (Conventional Commits), imperative mood, header under 72 characters.
   Example: `fix(api): 🐛 handle null response`.
 - Always sign commits (`git commit -S`). Never add `Co-Authored-By` or any AI attribution.
-- One commit per change. Commit and push right after each change, with `git pull --rebase` before `git push`.
+- One commit per change. Commit and push right after each verified change, with `git pull --rebase` before `git push`. Do not leave finished, verified changes sitting unpushed locally; for public clean-room repos, run the required verification and confidentiality/scan gates and push immediately once they pass.
 
 ## Project context
 - If a project has no `AGENTS.md` or `CLAUDE.md`, read `.context/` (`README.md`, then `project/`, then `development/`) before working.
