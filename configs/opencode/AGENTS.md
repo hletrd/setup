@@ -13,6 +13,7 @@
   Example: `fix(api): 🐛 handle null response`.
 - Always sign commits (`git commit -S`). Never add `Co-Authored-By` or any AI attribution.
 - One commit per change. Commit and push right after each verified change, with `git pull --rebase` before `git push`. Do not leave finished, verified changes sitting unpushed locally; for public clean-room repos, run the required verification and confidentiality/scan gates and push immediately once they pass.
+- **External issues and PRs are irreversible:** NEVER create, open, comment on, close, or submit GitHub Issues, Pull Requests, Discussions, or external public catalog/forum entries on repositories outside our own (`XylolabsInc`/`hletrd`) without explicit owner approval on the exact final draft first (external issues and PRs leave permanent public history that non-admins cannot delete).
 
 ## Project context
 - If a project has no `AGENTS.md` or `CLAUDE.md`, read `.context/` (`README.md`, then `project/`, then `development/`) before working.
