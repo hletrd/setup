@@ -17,7 +17,7 @@ A comprehensive collection of scripts to bootstrap and configure new systems wit
 | Directory | Description |
 |-----------|-------------|
 | `autoinstall/` | Ubuntu autoinstall ISO creation tools |
-| `configs/` | Pre-configured settings and user config backups (antigravity, claude, codex, git, gh, opencode, zellij, zsh) |
+| `configs/` | Pre-configured settings and user config backups (antigravity, claude, codex, gemini, gh, ghostty, git, opencode, terminfo, zellij, zsh) |
 | `mcp/servers/` | MCP server configuration files |
 
 ## Supported Platforms
@@ -39,19 +39,19 @@ All platforms have been tested and verified (January 2026).
 
 | Tool | macOS 26 (Tahoe) | Ubuntu 24.04 | Fedora 43 | Arch Linux (2025.01.01) | Alpine 3.23 | OpenWrt 24.10.5 |
 |------|:----------------:|:------------:|:---------:|:-----------------------:|:-----------:|:---------------:|
-| uv | | | | | | |
-| cargo | | | | | | |
-| eza | | | | | | |
-| bat | | | | | | |
-| fd | | | | | | |
-| ripgrep | | | | | | |
-| zoxide | | | | | | |
-| fzf | | | | | | |
-| zinit | | | | | | |
-| fnm | | | | | N/A* | N/A* |
-| pnpm | | | | | N/A* | N/A* |
-| Node.js | | | | | | |
-| MCP servers | | | | | | |
+| uv | yes | yes | yes | yes | yes | yes |
+| cargo | yes | yes | yes | yes | yes | yes |
+| eza | yes | yes | yes | yes | yes | yes |
+| bat | yes | yes | yes | yes | yes | yes |
+| fd | yes | yes | yes | yes | yes | yes |
+| ripgrep | yes | yes | yes | yes | yes | yes |
+| zoxide | yes | yes | yes | yes | yes | yes |
+| fzf | yes | yes | yes | yes | yes | yes |
+| zinit | yes | yes | yes | yes | yes | yes |
+| fnm | yes | yes | yes | yes | N/A* | N/A* |
+| pnpm | yes | yes | yes | yes | N/A* | N/A* |
+| Node.js | yes | yes | yes | yes | yes | yes |
+| MCP servers | yes | yes | yes | yes | yes | yes |
 
 **Notes:**
 - \* Alpine Linux and OpenWrt use system Node.js packages instead of fnm (fnm requires glibc, which musl-based systems don't have).
@@ -369,11 +369,15 @@ setup/
 │   ├── user-data
 │   └── meta-data
 ├── configs/                  # Pre-configured tool settings
+│   ├── antigravity/
 │   ├── claude/
 │   ├── codex/
-│   ├── git/
+│   ├── gemini/
 │   ├── gh/
+│   ├── ghostty/
+│   ├── git/
 │   ├── opencode/
+│   ├── terminfo/
 │   ├── zellij/
 │   └── zsh/
 └── mcp/                      # MCP server configurations
@@ -390,5 +394,5 @@ setup/
 - Alpine Linux and OpenWrt use system Node.js packages instead of fnm (fnm requires glibc which musl-based systems don't have)
 - OpenWrt has limited package availability; Rust-based CLI tools require manual installation
 - On macOS, `TERMINFO=/usr/share/terminfo` is set to fix terminfo database lookup issues with cargo-installed ncurses-based tools (e.g., tmux). The export is guarded by `infocmp -A /usr/share/terminfo "$TERM"` so terminals whose terminfo lives elsewhere (e.g., Ghostty) keep working without the `xterm-ghostty: terminal definition not found` warning under Powerlevel10k instant prompt.
-- On macOS without Homebrew, `.zprofile` is kept minimal — `brew shellenv` is intentionally omitted.
+- On macOS without Homebrew, `.zprofile` is kept minimal and leaves out `brew shellenv`.
 - If zerobrew (`zb`) is installed, `brew` is aliased to `zb` for convenience
