@@ -18,7 +18,7 @@
 - Write technical and scientific terms the way the field writes them in Korean papers, lectures and technical documents: English where it uses English (Edge AI, LM head, baseline, Use case), settled Korean and Hangul where it uses those (양자화, 추론, 커널, 캐시). Never coin a translation or a Hangul transliteration; when unsure, use English. Official names keep their official wording. Details: the `korean-report-style` skill, section 3.
 
 ## Files
-- Create nothing in `~`, at the top level or in dot-directories. "tmp" means the system `/tmp`, never `~/tmp`.
+- Create nothing in `~`, at the top level or in dot-directories, except the state a tool keeps there by default (`~/.cache`, `~/.claude`, `~/.codex`, `~/.moshi`). "tmp" means the system `/tmp`, never `~/tmp`.
 - Scratch work goes in `~/flash-shared/scratchpad/<task>/` on mac0 and mac1, and in the session scratchpad or `/tmp/<task>/` elsewhere. Delete it when the task is done, and keep results worth keeping in the project repo.
 - Build outputs, virtual environments and `node_modules` go in `/tmp/<task>/`, never on the NFS share.
 
