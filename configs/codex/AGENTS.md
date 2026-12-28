@@ -23,4 +23,4 @@
 - Build outputs, virtual environments and `node_modules` go in `/tmp/<task>/`, never on the NFS share.
 
 ## Environment
-- Hosts, SSH access, networks, services, credential locations and storage rules are documented only in the private `nas-ops` repo: `AGENTS.md` and `docs/knowledge-graph/` in `~/flash-shared/nas-ops` (mac0, mac1) or `~/git/nas-ops` (M5). Read it before infrastructure work, and record new environment facts there, not in this file, a skill or another repo.
+- Hosts, SSH access, networks, services, credential locations and storage rules are documented only in the private `nas-ops` repo: `AGENTS.md` and `docs/knowledge-graph/` in `~/flash-shared/nas-ops` (mac0, mac1) or `~/git/nas-ops` (M5); mac3 has no copy, so read it on GitHub or mac0. Read it before infrastructure work, and record new environment facts there, not in this file, a skill or another repo.
