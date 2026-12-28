@@ -5,8 +5,7 @@ Writes ~/.gemini/config/skills.json, the global skills manifest agy reads, so
 agy loads skills straight from the Codex and Claude directories (no copies):
 
   * ~/.codex/skills                  every user skill (the .system set stays Codex-only)
-  * ~/.claude/skills                 only CLAUDE_PORTABLE: the rest are OMC skills
-                                     bound to Claude Code, or duplicates of Codex
+  * ~/.claude/skills                 only CLAUDE_PORTABLE: the rest duplicate Codex
                                      skills and ~/.agents/skills (agy reads that itself)
   * Claude plugin skills             the skills/ dir of each CLAUDE_PLUGINS entry,
                                      from Claude's installed_plugins.json
@@ -24,10 +23,10 @@ HOME = Path.home()
 MANIFEST = HOME / ".gemini" / "config" / "skills.json"
 
 # Claude-only user skills that work outside Claude Code.
-CLAUDE_PORTABLE = ["queue-submit", "rpf", "verify"]
+CLAUDE_PORTABLE = []
 # Claude plugins whose skills are tool-agnostic. Left out: skill-creator (runs
 # `claude -p` evals; agy has its own), and the commands/hooks-only plugins.
-CLAUDE_PLUGINS = ["superpowers", "frontend-design", "humanize-korean"]
+CLAUDE_PLUGINS = ["frontend-design"]
 
 
 def tilde(p: Path) -> str:
