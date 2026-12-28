@@ -124,6 +124,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 #   XYLOLABS_H200_MODEL=glm-5.2-superglm-nonthinking cl
 #
 # Left on by default because coding work is where the reasoning earns its keep.
+# The default address is a placeholder: set XYLOLABS_H200_URL to the real one.
 : "${XYLOLABS_H200_URL:=https://h200.example.com}"
 : "${XYLOLABS_H200_MODEL:=glm-5.2-superglm}"
 
