@@ -1291,7 +1291,6 @@ claude_settings_src="$script_dir/configs/claude/settings.json"
 claude_settings_local_src="$script_dir/configs/claude/settings.local.json"
 claude_statusline_src="$script_dir/configs/claude/statusline-command.sh"
 codex_config_src="$script_dir/configs/codex/config.toml"
-codex_instructions_src="$script_dir/configs/codex/instructions.md"
 codex_default_rules_src="$script_dir/configs/codex/rules/default.rules"
 gitconfig_src="$script_dir/configs/git/gitconfig"
 git_ignore_src="$script_dir/configs/git/ignore"
@@ -1343,11 +1342,6 @@ fi
 if [ -f "$codex_config_src" ]; then
   # shellcheck disable=SC2086
   ssh $ssh_opts "$ssh_user@$server_addr" 'mkdir -p "$HOME/.codex"; if [ ! -f "$HOME/.codex/config.toml" ]; then cat > "$HOME/.codex/config.toml"; else cat >/dev/null; fi' < "$codex_config_src"
-fi
-
-if [ -f "$codex_instructions_src" ]; then
-  # shellcheck disable=SC2086
-  ssh $ssh_opts "$ssh_user@$server_addr" 'mkdir -p "$HOME/.codex"; if [ ! -f "$HOME/.codex/instructions.md" ]; then cat > "$HOME/.codex/instructions.md"; else cat >/dev/null; fi' < "$codex_instructions_src"
 fi
 
 if [ -f "$codex_default_rules_src" ]; then

@@ -1030,7 +1030,6 @@ claude_settings_src="$script_dir/configs/claude/settings.json"
 claude_settings_local_src="$script_dir/configs/claude/settings.local.json"
 claude_statusline_src="$script_dir/configs/claude/statusline-command.sh"
 codex_config_src="$script_dir/configs/codex/config.toml"
-codex_instructions_src="$script_dir/configs/codex/instructions.md"
 codex_default_rules_src="$script_dir/configs/codex/rules/default.rules"
 gitconfig_src="$script_dir/configs/git/gitconfig"
 git_ignore_src="$script_dir/configs/git/ignore"
@@ -1076,16 +1075,12 @@ if [ -f "$git_ignore_src" ] && [ ! -f "$HOME/.config/git/ignore" ]; then
   cp "$git_ignore_src" "$HOME/.config/git/ignore"
 fi
 
-if [ -f "$codex_config_src" ] || [ -f "$codex_instructions_src" ] || [ -f "$codex_default_rules_src" ]; then
+if [ -f "$codex_config_src" ] || [ -f "$codex_default_rules_src" ]; then
   mkdir -p "$HOME/.codex/rules"
 fi
 
 if [ -f "$codex_config_src" ] && [ ! -f "$HOME/.codex/config.toml" ]; then
   cp "$codex_config_src" "$HOME/.codex/config.toml"
-fi
-
-if [ -f "$codex_instructions_src" ] && [ ! -f "$HOME/.codex/instructions.md" ]; then
-  cp "$codex_instructions_src" "$HOME/.codex/instructions.md"
 fi
 
 if [ -f "$codex_default_rules_src" ] && [ ! -f "$HOME/.codex/rules/default.rules" ]; then

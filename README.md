@@ -95,7 +95,6 @@ All platforms have been tested and verified (January 2026).
   - `configs/claude/settings.local.json` -> `~/.claude/settings.local.json`
   - `configs/claude/statusline-command.sh` -> `~/.claude/statusline-command.sh`
   - `configs/codex/config.toml` -> `~/.codex/config.toml`
-  - `configs/codex/instructions.md` -> `~/.codex/instructions.md`
   - `configs/codex/rules/default.rules` -> `~/.codex/rules/default.rules`
   - `configs/opencode/oh-my-openagent.json` -> `~/.config/opencode/oh-my-openagent.json`
   - `configs/opencode/opencode.json` -> `~/.config/opencode/opencode.json`
