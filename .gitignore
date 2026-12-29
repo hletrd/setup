@@ -13,7 +13,6 @@
 
 # OMC state
 .omc/
-.omx/
 
 # Per-host harness backup files
 configs/**/*.bak-*

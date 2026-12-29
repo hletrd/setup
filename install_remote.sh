@@ -1294,7 +1294,7 @@ codex_config_src="$script_dir/configs/codex/config.toml"
 codex_default_rules_src="$script_dir/configs/codex/rules/default.rules"
 gitconfig_src="$script_dir/configs/git/gitconfig"
 git_ignore_src="$script_dir/configs/git/ignore"
-opencode_omx_config_src="$script_dir/configs/opencode/oh-my-openagent.json"
+opencode_agent_config_src="$script_dir/configs/opencode/oh-my-openagent.json"
 opencode_config_src="$script_dir/configs/opencode/opencode.json"
 zshrc_src="$script_dir/configs/zsh/zshrc"
 p10k_src="$script_dir/configs/zsh/p10k.zsh"
@@ -1349,9 +1349,9 @@ if [ -f "$codex_default_rules_src" ]; then
   ssh $ssh_opts "$ssh_user@$server_addr" 'mkdir -p "$HOME/.codex/rules"; if [ ! -f "$HOME/.codex/rules/default.rules" ]; then cat > "$HOME/.codex/rules/default.rules"; else cat >/dev/null; fi' < "$codex_default_rules_src"
 fi
 
-if [ -f "$opencode_omx_config_src" ]; then
+if [ -f "$opencode_agent_config_src" ]; then
   # shellcheck disable=SC2086
-  ssh $ssh_opts "$ssh_user@$server_addr" 'mkdir -p "$HOME/.config/opencode"; if [ ! -f "$HOME/.config/opencode/oh-my-openagent.json" ]; then cat > "$HOME/.config/opencode/oh-my-openagent.json"; else cat >/dev/null; fi' < "$opencode_omx_config_src"
+  ssh $ssh_opts "$ssh_user@$server_addr" 'mkdir -p "$HOME/.config/opencode"; if [ ! -f "$HOME/.config/opencode/oh-my-openagent.json" ]; then cat > "$HOME/.config/opencode/oh-my-openagent.json"; else cat >/dev/null; fi' < "$opencode_agent_config_src"
 fi
 
 if [ -f "$opencode_config_src" ]; then

@@ -1033,7 +1033,7 @@ codex_config_src="$script_dir/configs/codex/config.toml"
 codex_default_rules_src="$script_dir/configs/codex/rules/default.rules"
 gitconfig_src="$script_dir/configs/git/gitconfig"
 git_ignore_src="$script_dir/configs/git/ignore"
-opencode_omx_config_src="$script_dir/configs/opencode/oh-my-openagent.json"
+opencode_agent_config_src="$script_dir/configs/opencode/oh-my-openagent.json"
 opencode_config_src="$script_dir/configs/opencode/opencode.json"
 zshrc_src="$script_dir/configs/zsh/zshrc"
 p10k_src="$script_dir/configs/zsh/p10k.zsh"
@@ -1112,12 +1112,12 @@ if [ "$(uname)" = "Darwin" ] && [ -f "$codex_wd_plist_src" ]; then
   printf "  launchctl bootstrap gui/\$(id -u) \"\$HOME/Library/LaunchAgents/com.user.codex-loop-watchdog.plist\"\n"
 fi
 
-if [ -f "$opencode_omx_config_src" ] || [ -f "$opencode_config_src" ]; then
+if [ -f "$opencode_agent_config_src" ] || [ -f "$opencode_config_src" ]; then
   mkdir -p "$HOME/.config/opencode"
 fi
 
-if [ -f "$opencode_omx_config_src" ] && [ ! -f "$HOME/.config/opencode/oh-my-openagent.json" ]; then
-  cp "$opencode_omx_config_src" "$HOME/.config/opencode/oh-my-openagent.json"
+if [ -f "$opencode_agent_config_src" ] && [ ! -f "$HOME/.config/opencode/oh-my-openagent.json" ]; then
+  cp "$opencode_agent_config_src" "$HOME/.config/opencode/oh-my-openagent.json"
 fi
 
 if [ -f "$opencode_config_src" ] && [ ! -f "$HOME/.config/opencode/opencode.json" ]; then
